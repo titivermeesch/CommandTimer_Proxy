@@ -13,7 +13,7 @@ import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 
-@Plugin(id = "commandtimervelocity", name = "CommandTimerVelocity", version = "1.0.0",
+@Plugin(id = "commandtimervelocity", name = "CommandTimerVelocity", version = "1.0.1",
     description = "Velocity integration for CommandTimer", authors = {"PlayBossWar"})
 public class CommandTimerVelocity {
     private final ProxyServer server;
@@ -41,7 +41,7 @@ public class CommandTimerVelocity {
         DataInputStream in = new DataInputStream(new ByteArrayInputStream(e.getData()));
         try {
             String channel = in.readUTF();
-            if(channel.equals("commandtimer:executeConsoleCommand")) {
+            if(channel.equals("executeConsoleCommand")) {
                 String command = in.readUTF();
                 this.server.getCommandManager().executeImmediatelyAsync(this.server.getConsoleCommandSource(), command);               
                 return;
