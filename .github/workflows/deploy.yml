@@ -15,7 +15,8 @@ jobs:
         with:
           distribution: "adopt"
           java-version: "8"
-      - run: gradle bungeecord:jar
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew bungeecord:jar
       - uses: actions/upload-artifact@v4
         with:
           name: commandtimer-bungeecord
@@ -31,7 +32,8 @@ jobs:
         with:
           distribution: "adopt"
           java-version: "17"
-      - run: gradle velocity:jar
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew velocity:jar
       - uses: actions/upload-artifact@v4
         with:
           name: commandtimer-velocity
